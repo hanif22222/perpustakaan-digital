@@ -1,0 +1,160 @@
+PS D:\semuanya\uin\semester 3\struktur data\project uas\perpustakaan-digital> & C:\Users\lenovo\AppData\Local\Programs\Python\Python314\python.exe "d:\semuanya\uin\semester 3\struktur data\project uas\perpustakaan-digital\benchmark.py"
+
+====================================================================================================
+ TABEL BIG-O (n = jumlah data)
+====================================================================================================
+Struktur    Operasi            Best   Average   Worst  
+----------------------------------------------------------------------------------------------------
+Array/List  Insert (di akhir)  O(1)   O(1)      O(n)   
+    Rata-rata O(1) (amortized). O(n) hanya saat array penuh lalu kapasitas digandakan dan semua
+    elemen disalin.
+Array/List  Search (linear)    O(1)   O(n)      O(n)   
+    Best: elemen ada di posisi pertama. Worst: elemen terakhir atau tidak ada.
+Array/List  Delete (by key)    O(n)   O(n)      O(n)   
+    Mencari i langkah lalu menggeser sisanya (n-i-1 langkah), totalnya selalu sekitar n. Hanya
+    menghapus index terakhir (delete_at) yang O(1).
+----------------------------------------------------------------------------------------------------
+Linked List Insert (di akhir)  O(1)   O(1)      O(1)   
+    Ada penunjuk tail, jadi tidak perlu menelusuri list.
+Linked List Search             O(1)   O(n)      O(n)   
+    Best: data ada di head. Selebihnya menelusuri node satu per satu.
+Linked List Delete (by key)    O(1)   O(n)      O(n)   
+    Best: data ada di head. Memutus node itu sendiri O(1), yang mahal adalah mencarinya.
+----------------------------------------------------------------------------------------------------
+BST         Insert             O(1)   O(log n)  O(n)   
+    Best: tempat kosong langsung di bawah akar. Worst: pohon miring (data dimasukkan berurutan).
+BST         Search             O(1)   O(log n)  O(n)   
+    Best: key ada di akar. Worst: pohon miring, tingginya n.
+BST         Delete             O(1)   O(log n)  O(n)   
+    Best: akar tanpa anak. Node dengan dua anak diganti inorder successor. Worst: pohon miring.
+----------------------------------------------------------------------------------------------------
+Hash Table  Insert             O(1)   O(1)      O(n)   
+    Worst: semua key menumpuk di satu slot, atau satu insert yang memicu resizing (O(n), tetapi
+    jarang).
+Hash Table  Search             O(1)   O(1)      O(n)   
+    Rata-rata rantai pendek karena load factor dijaga di bawah 0,75 lewat resizing.
+Hash Table  Delete             O(1)   O(1)      O(n)
+    Sama seperti search, lalu memutus node dari rantai.
+----------------------------------------------------------------------------------------------------
+Best = kasus paling cepat, Average = kasus rata-rata (data acak), Worst = kasus paling lambat.
+
+====================================================================================================
+ PENGUKURAN WAKTU
+====================================================================================================
+Tanggal pengujian    : 2026-12-13 18:42
+Python               : 3.14.0 (CPython)
+Sistem operasi       : Windows-11-10.0.26300-SP0
+Prosesor             : Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+Ukuran data          : 100, 1.000, 10.000 record
+Metode               : waktu dengan time.perf_counter(), median dari 3 kali ulang, garbage collector dimatikan saat mengukur
+Jumlah operasi       : insert = n; search = 1000 kunci acak; delete = min(1000, n) kunci acak
+Seed acak            : 42
+
+Mengukur     100 data (dibuat di memori, format sama dengan generate_data.py) ... selesai (0.1 detik)
+Mengukur   1.000 data (dibuat di memori, format sama dengan generate_data.py) ... selesai (0.8 detik)
+Mengukur  10.000 data (dibuat di memori, format sama dengan generate_data.py) ... selesai (24.0 detik)
+
+====================================================================================================
+ WAKTU TOTAL (detik) untuk seluruh operasi pada tiap ukuran data
+====================================================================================================
+
+Operasi INSERT
+Struktur      Kasus             100 data     1.000 data    10.000 data
+----------------------------------------------------------------------
+Array/List    rata-rata         0.000084       0.000171       0.001277
+Linked List   rata-rata         0.000028       0.000194       0.001587
+BST           rata-rata         0.000057       0.000795       0.010349
+BST           terburuk          0.000218       0.020050       1.974652
+Hash Table    rata-rata         0.000147       0.001369       0.014720
+
+Operasi SEARCH
+Struktur      Kasus             100 data     1.000 data    10.000 data
+----------------------------------------------------------------------
+Array/List    rata-rata         0.001954       0.019046       0.197463
+Array/List    terburuk          0.003210       0.035114       0.350761
+Linked List   rata-rata         0.001760       0.017337       0.170675
+Linked List   terburuk          0.003053       0.031243       0.311441
+BST           rata-rata         0.000390       0.000689       0.000861
+BST           terburuk          0.001823       0.018381       0.180143
+Hash Table    rata-rata         0.000391       0.000435       0.000569
+
+Operasi DELETE
+Struktur      Kasus             100 data     1.000 data    10.000 data
+----------------------------------------------------------------------
+Array/List    rata-rata         0.000222       0.017789       0.345995
+Linked List   rata-rata         0.000106       0.009494       0.185918
+BST           rata-rata         0.000056       0.000741       0.001092
+BST           terburuk          0.000120       0.009949       0.185031
+Hash Table    rata-rata         0.000054       0.000495       0.000647
+
+====================================================================================================
+ WAKTU RATA-RATA PER OPERASI (mikrodetik)
+====================================================================================================
+
+Operasi INSERT
+Struktur      Kasus             100 data     1.000 data    10.000 data
+----------------------------------------------------------------------
+Array/List    rata-rata             0.84           0.17           0.13
+Linked List   rata-rata             0.28           0.19           0.16
+BST           rata-rata             0.57           0.80           1.03
+BST           terburuk              2.18          20.05         197.47
+Hash Table    rata-rata             1.47           1.37           1.47
+
+Operasi SEARCH
+Struktur      Kasus             100 data     1.000 data    10.000 data
+----------------------------------------------------------------------
+Array/List    rata-rata             1.95          19.05         197.46
+Array/List    terburuk              3.21          35.11         350.76
+Linked List   rata-rata             1.76          17.34         170.67
+Linked List   terburuk              3.05          31.24         311.44
+BST           rata-rata             0.39           0.69           0.86
+BST           terburuk              1.82          18.38         180.14
+Hash Table    rata-rata             0.39           0.44           0.57
+
+Operasi DELETE
+Struktur      Kasus             100 data     1.000 data    10.000 data
+----------------------------------------------------------------------
+Array/List    rata-rata             2.22          17.79         345.99
+Linked List   rata-rata             1.06           9.49         185.92
+BST           rata-rata             0.56           0.74           1.09
+BST           terburuk              1.20           9.95         185.03
+Hash Table    rata-rata             0.54           0.49           0.65
+
+====================================================================================================
+ HASIL UKUR DIBANDINGKAN DENGAN BIG-O (data 100 -> 10.000, x100 lebih banyak)
+====================================================================================================
+Rasio = waktu per operasi di data terbesar / terkecil. Pangkat k dihitung dari rasio = (n2/n1)^k:
+k mendekati 0 berarti konstan, sekitar 0,15 berarti logaritmik, mendekati 1 berarti linear.
+
+Struktur     Operasi Kasus         Rasio      k  Ukur       Teori    Sejalan?
+--------------------------------------------------------------------------------
+Array/List   insert  rata-rata       0.2  -0.41  konstan    O(1)     ya
+Array/List   search  rata-rata     101.0   1.00  linear     O(n)     ya
+Array/List   search  terburuk      109.3   1.02  linear     O(n)     ya
+Array/List   delete  rata-rata     156.2   1.10  linear     O(n)     ya
+Linked List  insert  rata-rata       0.6  -0.12  konstan    O(1)     ya
+Linked List  search  rata-rata      97.0   0.99  linear     O(n)     ya
+Linked List  search  terburuk      102.0   1.00  linear     O(n)     ya
+Linked List  delete  rata-rata     174.9   1.12  linear     O(n)     ya
+BST          insert  rata-rata       1.8   0.13  logaritmik O(log n) ya
+BST          insert  terburuk       90.5   0.98  linear     O(n)     ya
+BST          search  rata-rata       2.2   0.17  logaritmik O(log n) ya
+BST          search  terburuk       98.8   1.00  linear     O(n)     ya
+BST          delete  rata-rata       2.0   0.15  logaritmik O(log n) ya
+BST          delete  terburuk      154.3   1.09  linear     O(n)     ya
+Hash Table   insert  rata-rata       1.0  -0.00  konstan    O(1)     ya
+Hash Table   search  rata-rata       1.5   0.08  konstan    O(1)     ya
+Hash Table   delete  rata-rata       1.2   0.04  konstan    O(1)     ya
+
+Catatan: waktu sangat kecil (di bawah satu mikrodetik) mudah terpengaruh gangguan sistem, dan data yang makin besar bisa mengisi cache prosesor lebih penuh sehingga waktu naik sedikit walau O(1). Selisih seperti itu wajar dan perlu dijelaskan di laporan.
+
+====================================================================================================
+ Selesai dalam 24.9 detik. Hasil tersimpan di folder 'hasil_benchmark':
+   hasil_benchmark\hasil_benchmark.csv   (bahan tabel 5.3 di laporan)
+   hasil_benchmark\info_pengujian.txt   (perangkat dan metode pengukuran)
+   hasil_benchmark\grafik_insert.png
+   hasil_benchmark\grafik_search.png
+   hasil_benchmark\grafik_delete.png
+   hasil_benchmark\grafik_bst_acak_vs_miring.png
+   hasil_benchmark\grafik_batang_10000_data.png
+PS D:\semuanya\uin\semester 3\struktur data\project uas\perpustakaan-digital> 

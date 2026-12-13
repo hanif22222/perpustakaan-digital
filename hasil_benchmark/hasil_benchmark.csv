@@ -1,0 +1,52 @@
+struktur,operasi,kasus,skenario,ukuran_data,jumlah_operasi,waktu_total_detik,waktu_per_operasi_us
+Array/List,insert,rata-rata,urutan acak,100,100,0.000083600,0.836000
+Array/List,search,rata-rata,kunci acak yang ada,100,1000,0.001954400,1.954400
+Array/List,delete,rata-rata,kunci acak yang ada,100,100,0.000221500,2.215000
+Linked List,insert,rata-rata,urutan acak,100,100,0.000027500,0.275000
+Linked List,search,rata-rata,kunci acak yang ada,100,1000,0.001760300,1.760300
+Linked List,delete,rata-rata,kunci acak yang ada,100,100,0.000106300,1.063000
+BST,insert,rata-rata,urutan acak,100,100,0.000057300,0.573000
+BST,search,rata-rata,kunci acak yang ada,100,1000,0.000390100,0.390100
+BST,delete,rata-rata,kunci acak yang ada,100,100,0.000055700,0.557000
+Hash Table,insert,rata-rata,urutan acak,100,100,0.000147500,1.475000
+Hash Table,search,rata-rata,kunci acak yang ada,100,1000,0.000391300,0.391300
+Hash Table,delete,rata-rata,kunci acak yang ada,100,100,0.000053700,0.537000
+Array/List,search,terburuk,kunci tidak ada (seluruh data ditelusuri),100,1000,0.003210500,3.210500
+Linked List,search,terburuk,kunci tidak ada (seluruh data ditelusuri),100,1000,0.003053400,3.053400
+BST,insert,terburuk,ID berurutan (pohon miring),100,100,0.000218300,2.183000
+BST,search,terburuk,"pohon miring, kunci acak",100,1000,0.001823300,1.823300
+BST,delete,terburuk,"pohon miring, kunci acak",100,100,0.000119900,1.199000
+Array/List,insert,rata-rata,urutan acak,1000,1000,0.000170600,0.170600
+Array/List,search,rata-rata,kunci acak yang ada,1000,1000,0.019046100,19.046100
+Array/List,delete,rata-rata,kunci acak yang ada,1000,1000,0.017788900,17.788900
+Linked List,insert,rata-rata,urutan acak,1000,1000,0.000194300,0.194300
+Linked List,search,rata-rata,kunci acak yang ada,1000,1000,0.017336500,17.336500
+Linked List,delete,rata-rata,kunci acak yang ada,1000,1000,0.009493900,9.493900
+BST,insert,rata-rata,urutan acak,1000,1000,0.000795400,0.795400
+BST,search,rata-rata,kunci acak yang ada,1000,1000,0.000688500,0.688500
+BST,delete,rata-rata,kunci acak yang ada,1000,1000,0.000740900,0.740900
+Hash Table,insert,rata-rata,urutan acak,1000,1000,0.001369000,1.369000
+Hash Table,search,rata-rata,kunci acak yang ada,1000,1000,0.000435400,0.435400
+Hash Table,delete,rata-rata,kunci acak yang ada,1000,1000,0.000494600,0.494600
+Array/List,search,terburuk,kunci tidak ada (seluruh data ditelusuri),1000,1000,0.035114100,35.114100
+Linked List,search,terburuk,kunci tidak ada (seluruh data ditelusuri),1000,1000,0.031242700,31.242700
+BST,insert,terburuk,ID berurutan (pohon miring),1000,1000,0.020050500,20.050500
+BST,search,terburuk,"pohon miring, kunci acak",1000,1000,0.018380900,18.380900
+BST,delete,terburuk,"pohon miring, kunci acak",1000,1000,0.009949500,9.949500
+Array/List,insert,rata-rata,urutan acak,10000,10000,0.001277200,0.127720
+Array/List,search,rata-rata,kunci acak yang ada,10000,1000,0.197462600,197.462600
+Array/List,delete,rata-rata,kunci acak yang ada,10000,1000,0.345994600,345.994600
+Linked List,insert,rata-rata,urutan acak,10000,10000,0.001587100,0.158710
+Linked List,search,rata-rata,kunci acak yang ada,10000,1000,0.170674900,170.674900
+Linked List,delete,rata-rata,kunci acak yang ada,10000,1000,0.185917900,185.917900
+BST,insert,rata-rata,urutan acak,10000,10000,0.010349300,1.034930
+BST,search,rata-rata,kunci acak yang ada,10000,1000,0.000861400,0.861400
+BST,delete,rata-rata,kunci acak yang ada,10000,1000,0.001092400,1.092400
+Hash Table,insert,rata-rata,urutan acak,10000,10000,0.014719800,1.471980
+Hash Table,search,rata-rata,kunci acak yang ada,10000,1000,0.000569000,0.569000
+Hash Table,delete,rata-rata,kunci acak yang ada,10000,1000,0.000646600,0.646600
+Array/List,search,terburuk,kunci tidak ada (seluruh data ditelusuri),10000,1000,0.350761500,350.761500
+Linked List,search,terburuk,kunci tidak ada (seluruh data ditelusuri),10000,1000,0.311440900,311.440900
+BST,insert,terburuk,ID berurutan (pohon miring),10000,10000,1.974651900,197.465190
+BST,search,terburuk,"pohon miring, kunci acak",10000,1000,0.180143200,180.143200
+BST,delete,terburuk,"pohon miring, kunci acak",10000,1000,0.185030800,185.030800

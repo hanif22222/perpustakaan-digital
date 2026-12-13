@@ -1,0 +1,8 @@
+Tanggal pengujian    : 2026-12-13 18:43
+Python               : 3.14.0 (CPython)
+Sistem operasi       : Windows-11-10.0.26300-SP0
+Prosesor             : Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+Ukuran data          : 100, 1.000, 10.000 record
+Metode               : waktu dengan time.perf_counter(), median dari 3 kali ulang, garbage collector dimatikan saat mengukur
+Jumlah operasi       : insert = n; search = 1000 kunci acak; delete = min(1000, n) kunci acak
+Seed acak            : 42
